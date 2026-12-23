@@ -1,0 +1,67 @@
+{
+  "name": "marg-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.AnkushT27/marg-mcp",
+  "description": "Open-source MCP server for Marg ERP 9+: let Claude, Cursor, ChatGPT and other AI agents query pharma and FMCG stock, near-expiry batches, chemist outstandings, party ledgers, sales MIS and GST summaries, and safely submit orders via Local DBF files or Marg Cloud APIs.",
+  "type": "module",
+  "author": "Ankush Tiwari",
+  "license": "MIT",
+  "bin": {
+    "marg-mcp": "lib/index.js"
+  },
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "skills",
+    "README.md",
+    "LICENSE",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "prepare": "npm run build",
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').chmodSync('lib/index.js',0o755)\"",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "start": "node lib/index.js",
+    "test": "npm run test:unit && npm run test:e2e && npm run test:stress",
+    "test:unit": "node --import tsx --test tests/unit/*.test.ts",
+    "test:e2e": "npm run build && node --import tsx --test --test-concurrency=1 tests/e2e/*.test.ts",
+    "test:stress": "npm run build && node --import tsx --test --test-concurrency=1 tests/stress/*.test.ts",
+    "prepublishOnly": "npm run build && npm test",
+    "build:mcpb": "node scripts/build-mcpb.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "marg",
+    "marg-erp",
+    "margerp",
+    "pharma",
+    "fmcg",
+    "accounting",
+    "india",
+    "gst",
+    "dbf",
+    "claude",
+    "cursor",
+    "chatgpt",
+    "ai-agents",
+    "skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AnkushT27/marg-mcp.git"
+  },
+  "homepage": "https://marg-mcp.pages.dev",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

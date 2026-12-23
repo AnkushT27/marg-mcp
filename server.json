@@ -1,0 +1,69 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.AnkushT27/marg-mcp",
+  "title": "Marg ERP MCP",
+  "description": "Open-source MCP server for Marg ERP 9+: Local DBF files and Marg Cloud APIs with 12 tools, 6 workflow skills, read-only default, and idempotent order writes.",
+  "version": "0.1.0",
+  "websiteUrl": "https://marg-mcp.pages.dev",
+  "repository": {
+    "url": "https://github.com/AnkushT27/marg-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "marg-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MARG_MODE",
+          "description": "Connection mode: auto (default), local, or cloud",
+          "default": "auto",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "MARG_DATA_DIR",
+          "description": "Path to Marg ERP 9+ company folder containing .DBF files (Local mode)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "MARG_COMPANY_SUBDIR",
+          "description": "Optional company subfolder under MARG_DATA_DIR",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "MARG_COMPANY_CODE",
+          "description": "Marg Cloud company code (Cloud mode)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "MARG_ID",
+          "description": "Marg Cloud eBusiness MargID (Cloud mode)",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MARG_DECRYPTION_KEY",
+          "description": "Marg Cloud 128-bit AES decryption key (Cloud mode)",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "MARG_ALLOW_WRITES",
+          "description": "Set to true to enable create_order (default: false / read-only)",
+          "default": "false",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

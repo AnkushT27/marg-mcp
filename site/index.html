@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>marg-mcp: open-source MCP server for Marg ERP 9+</title>
+<meta name="description" content="Free MIT open-source MCP server for Marg ERP 9+. Connect Claude Desktop, Cursor, and ChatGPT to Local DBF company files or Marg Cloud APIs with 12 unified tools, 6 pharma and FMCG workflow skills, read-only default, and idempotent order writes.">
+<meta name="theme-color" content="#0B0C0E">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="marg-mcp: open-source MCP server for Marg ERP 9+">
+<meta property="og:description" content="Connect Claude, Cursor, and ChatGPT to Marg ERP 9+ via Local DBF files or Marg Cloud APIs. 12 tools, 6 workflow skills, read-only by default.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/geist-mono.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <nav class="wrap nav" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="marg-mcp, back to top">
+      <span class="mark" aria-hidden="true">&gt;_</span>
+      <span>marg-mcp</span>
+      <span class="brand-ver mono">v0.1.0</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#setup">Setup</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#safety">Safety &amp; Concurrency</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="star-pill" href="https://github.com/AnkushT27/marg-mcp" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.83-.21-3.73-.91-3.73-4.02 0-.89.31-1.62.82-2.19-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.57.82 1.29.82 2.19 0 3.12-1.91 3.81-3.74 4.02.29.25.54.74.54 1.5 0 1.08-.01 1.95-.01 2.22 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span><span class="lic mono">MIT</span>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a href="#setup">Setup</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#safety">Safety &amp; Concurrency</a></li>
+      <li><a href="https://github.com/AnkushT27/marg-mcp/releases/latest" target="_blank" rel="noopener">Download .mcpb</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow mono">MIT Open Source / Model Context Protocol for Marg ERP 9+</p>
+      <h1>Talk to Marg ERP 9+ from Claude, Cursor, and ChatGPT.</h1>
+      <p class="lead">Query pharma and FMCG stock, near-expiry batches, chemist outstandings, party ledgers, daily sales MIS, and GST slabs over a single MCP server. Runs offline against Local <code>.DBF</code> company folders or over Marg Cloud APIs with pure Node.js AES-128-CBC decryption.</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/AnkushT27/marg-mcp/releases/latest" target="_blank" rel="noopener">Download .mcpb Bundle</a>
+        <a class="btn btn-secondary" href="#setup">Configure with npx</a>
+        <a class="btn btn-ghost" href="https://github.com/AnkushT27/marg-mcp" target="_blank" rel="noopener">View Source</a>
+        <a class="btn btn-ghost" href="https://www.npmjs.com/package/marg-mcp" target="_blank" rel="noopener">npm Package</a>
+      </div>
+
+      <div class="hero-meta mono">
+        <span><i class="dot" aria-hidden="true"></i> Read-only by default</span>
+        <span>Local .DBF + Marg Cloud API</span>
+        <span>Zero Windows DLL required</span>
+        <span>Node.js &gt;= 18.17</span>
+      </div>
+
+      <div class="inspector" aria-label="Interactive tool response preview">
+        <div class="win-h">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="itabs" role="tablist" aria-label="Sample Marg ERP calls">
+            <button class="itab active" role="tab" aria-selected="true" data-insp="expiry" type="button">get_expiry_report</button>
+            <button class="itab" role="tab" aria-selected="false" data-insp="outstandings" type="button">get_party_outstandings</button>
+            <button class="itab" role="tab" aria-selected="false" data-insp="order" type="button">create_order (preview)</button>
+          </div>
+          <div class="status mono"><i class="dot" aria-hidden="true"></i> stdio ready</div>
+        </div>
+        <div class="cols">
+          <div class="col">
+            <p class="col-label mono">Prompt &amp; MCP Call</p>
+            <div class="prompt-bubble" id="insp-prompt">Audit batches expiring in the next 60 days and show cost value at risk.</div>
+            <div class="tool-call mono"><span class="fn">tool</span> <span id="insp-call">get_expiry_report({ "days_ahead": 60, "include_expired": true })</span></div>
+          </div>
+          <div class="col">
+            <p class="col-label mono">Structured JSON Response</p>
+            <pre class="code" id="insp-resp">{
+  "asOfDate": "2026-12-23",
+  "windowDays": 60,
+  "buckets": {
+    "expired": { "count": 2, "stockQty": 145, "costValue": 11240.00 },
+    "days_0_30": { "count": 4, "stockQty": 380, "costValue": 29410.50 },
+    "days_31_60": { "count": 6, "stockQty": 610, "costValue": 48920.00 }
+  },
+  "rows": [
+    {
+      "productCode": "P001",
+      "productName": "DOLO 650 TAB 15S",
+      "batchNo": "DL2501",
+      "expiryDate": "2027-01-10",
+      "daysToExpiry": 18,
+      "bucket": "days_0_30",
+      "stockQty": 120,
+      "costValue": 2520.00
+    }
+  ]
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="proof">
+        <div><strong class="mono">12</strong><span>Unified MCP tools</span></div>
+        <div><strong class="mono">6</strong><span>Marg workflow skills</span></div>
+        <div><strong class="mono">2 modes</strong><span>Local DBF &amp; Cloud API</span></div>
+        <div><strong class="mono">60x</strong><span>Concurrent calls verified</span></div>
+        <div><strong class="mono">0 DLLs</strong><span>Pure Node.js AES-128</span></div>
+        <div><strong class="mono">MIT</strong><span>Open-source license</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="setup">
+    <div class="wrap">
+      <p class="eyebrow mono">Setup</p>
+      <h2>Connect in under two minutes</h2>
+      <p class="sec-lead">Pick the one-click Claude Desktop bundle or run <code>npx -y marg-mcp</code> directly in Claude Desktop, Cursor, or ChatGPT. Both Local <code>.DBF</code> mode and Marg Cloud API mode expose the exact same 12 tools.</p>
+
+      <div class="mode-tabs" role="tablist" aria-label="Setup mode">
+        <button class="mode-tab active" role="tab" aria-selected="true" data-mode="mcpb" type="button">One-Click .mcpb Desktop Bundle <span class="badge">Claude Desktop</span></button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="local" type="button">Local .DBF Mode (npx) <span class="badge">Offline</span></button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="cloud" type="button">Marg Cloud API Mode (npx) <span class="badge">AES-128</span></button>
+      </div>
+
+      <!-- Panel 1: .mcpb -->
+      <div class="setup-panel" id="panel-mcpb" role="tabpanel">
+        <div class="setup-head">
+          <div>
+            <h3>One-Click Claude Desktop Extension (.mcpb)</h3>
+            <p>Zero JSON editing. Download the pre-packaged <code>marg-mcp-0.1.0.mcpb</code> archive, open it with Claude Desktop, and enter either your local Marg data folder or your Marg Cloud credentials in the built-in form.</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/AnkushT27/marg-mcp/releases/latest" target="_blank" rel="noopener">Download marg-mcp-0.1.0.mcpb</a>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num mono">STEP 01</span>
+            <h4>Download the release bundle</h4>
+            <p>Grab <code>marg-mcp-0.1.0.mcpb</code> from the <a href="https://github.com/AnkushT27/marg-mcp/releases/latest" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:underline">GitHub Releases</a> page.</p>
+          </div>
+          <div class="step">
+            <span class="step-num mono">STEP 02</span>
+            <h4>Double-click to install</h4>
+            <p>Open the file in Claude Desktop (or drag it into Settings &gt; Extensions). Node.js &gt;= 18.17 is the only runtime requirement.</p>
+          </div>
+          <div class="step">
+            <span class="step-num mono">STEP 03</span>
+            <h4>Pick Local or Cloud</h4>
+            <p>Fill in <code>MARG_DATA_DIR</code> for offline <code>.DBF</code> access or your <code>MARG_COMPANY_CODE</code>, <code>MARG_ID</code>, and <code>MARG_DECRYPTION_KEY</code> for Cloud mode.</p>
+          </div>
+        </div>
+        <p class="code-note mono">Writes stay disabled (MARG_ALLOW_WRITES=false) until you explicitly toggle Allow Order Writes in the extension settings.</p>
+      </div>
+
+      <!-- Panel 2: Local DBF -->
+      <div class="setup-panel" id="panel-local" role="tabpanel" hidden>
+        <div class="setup-head">
+          <div>
+            <h3>Local .DBF Mode (offline, zero paid add-ons)</h3>
+            <p>Reads Marg ERP 9+ Visual FoxPro tables directly (<code>PRO.DBF</code>, <code>PROBAT.DBF</code>, <code>ORDER.DBF</code>, <code>GLEDGER.DBF</code>, <code>MDIS.DBF</code>, <code>DIS.DBF</code>, <code>PENDINGS.DBF</code>). Works with both Licensed and Demo/Educational installations.</p>
+          </div>
+        </div>
+        <div class="client-bar">
+          <div class="client-tabs" data-for="local" role="tablist" aria-label="Local mode client">
+            <button class="client-tab active" role="tab" aria-selected="true" data-client="claude" type="button">Claude Desktop</button>
+            <button class="client-tab" role="tab" aria-selected="false" data-client="cursor" type="button">Cursor</button>
+            <button class="client-tab" role="tab" aria-selected="false" data-client="chatgpt" type="button">ChatGPT</button>
+          </div>
+          <button class="copy-btn" data-copy="code-local" type="button">Copy</button>
+        </div>
+        <div class="code-box"><pre class="code" id="code-local">{
+  "mcpServers": {
+    "marg-erp": {
+      "command": "npx",
+      "args": ["-y", "marg-mcp"],
+      "env": {
+        "MARG_MODE": "local",
+        "MARG_DATA_DIR": "C:\MargERP\Data",
+        "MARG_ALLOW_WRITES": "false"
+      }
+    }
+  }
+}</pre></div>
+        <p class="code-note mono" id="note-local">File: ~/Library/Application Support/Claude/claude_desktop_config.json (macOS) or %APPDATA%Claudeclaude_desktop_config.json (Windows)</p>
+      </div>
+
+      <!-- Panel 3: Cloud API -->
+      <div class="setup-panel" id="panel-cloud" role="tabpanel" hidden>
+        <div class="setup-head">
+          <div>
+            <h3>Marg Cloud API Mode (MargMST2017 &amp; MargEDE)</h3>
+            <p>Calls <code>corporate.margerp.com/api/eOnlineData/</code> over HTTPS and decodes responses in pure Node.js (Base64 &gt; AES-128-CBC &gt; Base64 &gt; raw DEFLATE &gt; UTF-8 JSON) with automatic in-flight request coalescing.</p>
+          </div>
+        </div>
+        <div class="client-bar">
+          <div class="client-tabs" data-for="cloud" role="tablist" aria-label="Cloud mode client">
+            <button class="client-tab active" role="tab" aria-selected="true" data-client="claude" type="button">Claude Desktop</button>
+            <button class="client-tab" role="tab" aria-selected="false" data-client="cursor" type="button">Cursor</button>
+            <button class="client-tab" role="tab" aria-selected="false" data-client="chatgpt" type="button">ChatGPT</button>
+          </div>
+          <button class="copy-btn" data-copy="code-cloud" type="button">Copy</button>
+        </div>
+        <div class="code-box"><pre class="code" id="code-cloud">{
+  "mcpServers": {
+    "marg-erp": {
+      "command": "npx",
+      "args": ["-y", "marg-mcp"],
+      "env": {
+        "MARG_MODE": "cloud",
+        "MARG_COMPANY_CODE": "YOUR_COMPANY_CODE",
+        "MARG_ID": "YOUR_MARG_ID",
+        "MARG_DECRYPTION_KEY": "YOUR_128BIT_KEY",
+        "MARG_ALLOW_WRITES": "false"
+      }
+    }
+  }
+}</pre></div>
+        <p class="code-note mono" id="note-cloud">File: ~/Library/Application Support/Claude/claude_desktop_config.json (macOS) or %APPDATA%Claudeclaude_desktop_config.json (Windows)</p>
+      </div>
+
+      <div class="env-wrap" aria-label="Environment variables reference">
+        <div class="env-row th"><span>Variable</span><span>Mode</span><span>Purpose</span></div>
+        <div class="env-row"><code>MARG_MODE</code><span class="mode-tag">auto</span><span class="desc">Force <code>local</code>, <code>cloud</code>, or <code>auto</code> (detects from provided env vars).</span></div>
+        <div class="env-row"><code>MARG_DATA_DIR</code><span class="mode-tag">local</span><span class="desc">Path to Marg ERP 9+ company folder containing <code>.DBF</code> tables.</span></div>
+        <div class="env-row"><code>MARG_COMPANY_SUBDIR</code><span class="mode-tag">local</span><span class="desc">Optional company subfolder under <code>MARG_DATA_DIR</code>.</span></div>
+        <div class="env-row"><code>MARG_COMPANY_CODE</code><span class="mode-tag">cloud</span><span class="desc">Marg eBusiness CompanyCode for <code>MargMST2017</code> / <code>MargEDE</code>.</span></div>
+        <div class="env-row"><code>MARG_ID</code><span class="mode-tag">cloud</span><span class="desc">Marg eBusiness MargID credential.</span></div>
+        <div class="env-row"><code>MARG_DECRYPTION_KEY</code><span class="mode-tag">cloud</span><span class="desc">128-bit AES decryption key issued by Marg (decrypted in pure Node.js).</span></div>
+        <div class="env-row"><code>MARG_API_URL</code><span class="mode-tag">cloud</span><span class="desc">Optional base URL override (for staging or local mock testing).</span></div>
+        <div class="env-row"><code>MARG_ALLOW_WRITES</code><span class="mode-tag">both</span><span class="desc">Set to <code>true</code> to enable <code>create_order</code>. Default is <code>false</code> (read-only).</span></div>
+        <div class="env-row"><code>MARG_IDEMPOTENCY_TTL_MS</code><span class="mode-tag">both</span><span class="desc">Idempotency deduplication TTL in ms (default: <code>86400000</code> / 24 hours).</span></div>
+        <div class="env-row"><code>MARG_IDEMPOTENCY_FILE</code><span class="mode-tag">both</span><span class="desc">Optional JSON file path to persist idempotency keys across restarts.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="wrap">
+      <p class="eyebrow mono">12 Unified Tools</p>
+      <h2>Same tool contract in Local DBF and Cloud API mode</h2>
+      <p class="sec-lead">Every tool returns typed, normalized JSON across both adapters, handling Marg's inconsistent field casing and Indian pharma/FMCG domain structures.</p>
+
+      <div class="tool-groups">
+        <div class="tool-group">
+          <div class="tool-group-h"><h3>Connection, Stock &amp; Expiry</h3><span class="mono">5 tools</span></div>
+          <ul>
+            <li>
+              <div class="tool-name mono"><span>get_company_status</span><span class="rw">read</span></div>
+              <p class="tool-desc">Active mode (local DBF or cloud API), company metadata, write safety state, available tables/endpoints, and record counts.</p>
+            </li>
+            <li>
+              <div class="tool-name mono"><span>search_products</span><span class="rw">read</span></div>
+              <p class="tool-desc">Search item master (PRO / MargMST2017) by name, code, manufacturer, salt, category, barcode, or HSN with MRP, PTR/PTS, deal/free scheme, GST %, and stock.</p>
+            </li>
+            <li>
+              <div class="tool-name mono"><span>get_batch_stock</span><span class="rw">read</span></div>
+              <p class="tool-desc">Batch-wise stock (PROBAT / MargEDE Stock) with batch number, expiry date, available qty, breakage/expiry qty, MRP, and purchase/sale rates.</p>
+            </li>
+            <li>
+              <div class="tool-name mono"><span>get_expiry_report</span><span class="rw">read</span></div>
+              <p class="tool-desc">Audit expired and near-expiry batches grouped into Expired, 0-30, 31-60, and 61-90+ day buckets with cost and MRP value at risk.</p>
+            </li>
+            <li>
+              <div class="tool-name mono"><span>get_low_stock_reorder</span><span class="rw">read</span></div>
+              <p class="tool-desc">Find zero-stock and low-stock SKUs for distributor replenishment, enriched with recent sales velocity and manufacturer grouping.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tool-group">
+          <div class="tool-group-h"><h3>Parties, MIS, GST &amp; Orders</h3><span class="mono">7 tools</span></div>
+          <ul>
+            <li>
+              <div class="tool-name mono"><span>search_parties</span><span class="rw">read</span></div>
+              <p class="tool-desc">Search chemists, retailers, stockists, and suppliers by name, code, area, route, GSTIN, mobile, or party type.</p>
+            </li>
+            <li>
+              <div class="tool-name mono"><span>get_party_outstandings</span><span class="rw">read</span></div>
+              <p class="tool-desc">Bill-wise party outstandings (PENDINGS / OutStandingData) with 0-30, 31-60, 61-90, and 90+ day aging buckets and route summaries.</p>
+            </li>
+            <li>
+              <div class="tool-name mono"><span>get_party_ledger</span><span class="rw">read</span></div>
+              <p class="tool-desc">Detailed party account statement (GLEDGER / MargEDE Account) with opening balance, vouchers, running balance, and pending bill cross-check.</p>
+            </li>
+            <li>
+              <div class="tool-name mono"><span>get_sales_summary</span><span class="rw">read</span></div>
+              <p class="tool-desc">Daily or period Sales and Purchase MIS (MDIS + DIS / MargEDE): total bills, net value, cash vs credit split, top products, and top chemists.</p>
+            </li>
+            <li>
+              <div class="tool-name mono"><span>get_gst_summary</span><span class="rw">read</span></div>
+              <p class="tool-desc">GST tax summary by slab (0%, 5%, 12%, 18%, 28%) and HSN code with CGST/SGST split for GSTR-1 and GSTR-3B checks.</p>
+            </li>
+            <li>
+              <div class="tool-name mono"><span>get_vouchers</span><span class="rw">read</span></div>
+              <p class="tool-desc">List accounting vouchers (GLEDGER) and inventory bills (MDIS) filtered by date range, party code, or voucher/book type.</p>
+            </li>
+            <li>
+              <div class="tool-name mono"><span>create_order</span><span class="rw write">opt-in write</span></div>
+              <p class="tool-desc">Submit a sales or purchase order (InsertOrderDetail in Cloud mode or validated staged order in Local mode). Blocked unless <code>MARG_ALLOW_WRITES=true</code>; supports <code>preview=true</code> and requires <code>idempotency_key</code>.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <p class="eyebrow mono">6 Built-in Marg Workflow Skills</p>
+      <h2>Real distributor and chemist playbooks, ready out of the box</h2>
+      <p class="sec-lead">Shipped as both MCP prompts and portable <code>skills/*/SKILL.md</code> files so agents follow domain-accurate multi-step Marg ERP workflows automatically.</p>
+
+      <div class="skills-tbl">
+        <div class="tr th"><span>Skill Slug</span><span>What it runs</span><span>MCP Prompt</span></div>
+        <div class="tr">
+          <span class="slug mono">near-expiry-batch-audit</span>
+          <span class="sdesc">Audits expired and near-expiry batches, quantifies cost and MRP value at risk, and builds a supplier expiry-return or clearance plan.</span>
+          <span class="prompt mono">near_expiry_batch_audit</span>
+        </div>
+        <div class="tr">
+          <span class="slug mono">chemist-receivables-followup</span>
+          <span class="sdesc">Reviews bill-wise chemist outstandings by aging bucket, area, and delivery route, prioritizes overdue accounts, and drafts polite collection follow-ups.</span>
+          <span class="prompt mono">chemist_receivables_followup</span>
+        </div>
+        <div class="tr">
+          <span class="slug mono">stock-and-reorder-check</span>
+          <span class="sdesc">Finds zero-stock and low-stock SKUs, cross-checks recent sales velocity and active deal/free schemes, and prepares a manufacturer-wise reorder sheet.</span>
+          <span class="prompt mono">stock_and_reorder_check</span>
+        </div>
+        <div class="tr">
+          <span class="slug mono">daily-sales-and-mis</span>
+          <span class="sdesc">Produces a daily or period Sales and Purchase MIS digest covering total bills, net revenue, cash vs credit split, top-moving SKUs, and top chemists.</span>
+          <span class="prompt mono">daily_sales_and_mis</span>
+        </div>
+        <div class="tr">
+          <span class="slug mono">gst-and-tax-summary</span>
+          <span class="sdesc">Computes GST slab-wise and HSN-wise taxable value, CGST, SGST, and total GST for GSTR-1 and GSTR-3B checks, flagging missing GSTINs or HSN codes.</span>
+          <span class="prompt mono">gst_and_tax_summary</span>
+        </div>
+        <div class="tr">
+          <span class="slug mono">reconcile-party-ledger</span>
+          <span class="sdesc">Reconciles a chemist, customer, or supplier statement against Marg ERP by matching opening balance, vouchers, running balance, and pending bills.</span>
+          <span class="prompt mono">reconcile_party_ledger</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="safety">
+    <div class="wrap">
+      <p class="eyebrow mono">Safety, Concurrency &amp; Idempotency</p>
+      <h2>Stress-tested on both Local DBF and Cloud API modes</h2>
+      <p class="sec-lead">AI agents retry calls, parallelize queries, and can misread ambiguous prompts. <code>marg-mcp</code> is engineered so reads stay fast under load and writes never double-post.</p>
+
+      <ul class="guards">
+        <li>
+          <span class="g-eyebrow mono">01 / Read-Only Default</span>
+          <h3>Writes blocked unless explicitly opted in</h3>
+          <p><code>MARG_ALLOW_WRITES</code> defaults to <code>false</code>. Calling <code>create_order</code> in read-only mode fails safely with zero file or upstream API side effects.</p>
+        </li>
+        <li>
+          <span class="g-eyebrow mono">02 / Dry-Run Preview</span>
+          <h3>Inspect totals before committing</h3>
+          <p>Pass <code>preview: true</code> to validate party codes, SKU rates, and line totals without writing to disk or calling <code>InsertOrderDetail</code>.</p>
+        </li>
+        <li>
+          <span class="g-eyebrow mono">03 / Idempotency Keys</span>
+          <h3>Zero duplicate orders on agent retries</h3>
+          <p>Every <code>create_order</code> call requires an <code>idempotency_key</code>. Concurrent retries coalesce to a single execution, replay the cached receipt, and reject payload conflicts with an error.</p>
+        </li>
+        <li>
+          <span class="g-eyebrow mono">04 / In-Flight Coalescing</span>
+          <h3>Bounded upstream concurrency</h3>
+          <p>Parallel tool bursts share cached table parses in Local mode and coalesce identical upstream requests in Cloud mode, protecting Marg's endpoints from burst storms.</p>
+        </li>
+      </ul>
+
+      <div class="bench-strip">
+        <div class="bench-card">
+          <div class="metric mono">24.8<span class="unit">ms</span></div>
+          <h4>60 concurrent Local DBF calls</h4>
+          <p>0 failures across 60 simultaneous tool calls against live Visual FoxPro DBF tables (p95 latency: 24.3 ms).</p>
+        </div>
+        <div class="bench-card">
+          <div class="metric mono">130.5<span class="unit">ms</span></div>
+          <h4>60 concurrent Cloud API calls</h4>
+          <p>0 failures across 60 simultaneous encrypted Cloud API calls, automatically coalesced into 4 upstream HTTP requests.</p>
+        </div>
+        <div class="bench-card">
+          <div class="metric mono">1 / 20<span class="unit">writes</span></div>
+          <h4>Idempotency storm verified</h4>
+          <p>20 simultaneous duplicate <code>create_order</code> calls executed strictly once with 19 clean replays and 0 duplicate orders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="final-inner">
+        <div>
+          <h2>Start querying Marg ERP 9+ today</h2>
+          <p>MIT licensed, zero telemetry, works offline with local company DBF folders or over Marg Cloud APIs.</p>
+        </div>
+        <div class="actions" style="margin-top:0">
+          <a class="btn btn-primary" href="https://github.com/AnkushT27/marg-mcp/releases/latest" target="_blank" rel="noopener">Download .mcpb</a>
+          <a class="btn btn-secondary" href="https://github.com/AnkushT27/marg-mcp" target="_blank" rel="noopener">GitHub Repo</a>
+          <a class="btn btn-ghost" href="https://www.npmjs.com/package/marg-mcp" target="_blank" rel="noopener">npm</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div><span class="mono" style="color:var(--tx)">marg-mcp</span> v0.1.0 &middot; MIT License &middot; Built by Ankush Tiwari</div>
+    <div class="footer-links">
+      <a href="https://github.com/AnkushT27/marg-mcp" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/AnkushT27/marg-mcp/releases/latest" target="_blank" rel="noopener">Releases (.mcpb)</a>
+      <a href="https://www.npmjs.com/package/marg-mcp" target="_blank" rel="noopener">npm</a>
+      <a href="https://github.com/AnkushT27/marg-mcp/issues" target="_blank" rel="noopener">Issues</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

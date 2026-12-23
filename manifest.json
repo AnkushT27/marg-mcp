@@ -1,0 +1,116 @@
+{
+  "manifest_version": "0.3",
+  "name": "marg-mcp",
+  "display_name": "Marg ERP MCP",
+  "version": "0.1.0",
+  "description": "Connect Claude Desktop to Marg ERP 9+ via Local DBF files or Marg Cloud APIs: query stock, near-expiry batches, chemist outstandings, party ledgers, sales MIS, and GST summaries.",
+  "author": {
+    "name": "Ankush Tiwari",
+    "url": "https://github.com/AnkushT27"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AnkushT27/marg-mcp"
+  },
+  "homepage": "https://marg-mcp.pages.dev",
+  "documentation": "https://github.com/AnkushT27/marg-mcp#readme",
+  "support": "https://github.com/AnkushT27/marg-mcp/issues",
+  "license": "MIT",
+  "keywords": [
+    "marg",
+    "marg-erp",
+    "margerp",
+    "pharma",
+    "fmcg",
+    "accounting",
+    "gst",
+    "india",
+    "dbf",
+    "mcp",
+    "skills"
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.17.0"
+    }
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "lib/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/lib/index.js"
+      ],
+      "env": {
+        "MARG_MODE": "${user_config.marg_mode}",
+        "MARG_DATA_DIR": "${user_config.marg_data_dir}",
+        "MARG_COMPANY_SUBDIR": "${user_config.marg_company_subdir}",
+        "MARG_COMPANY_CODE": "${user_config.marg_company_code}",
+        "MARG_ID": "${user_config.marg_id}",
+        "MARG_DECRYPTION_KEY": "${user_config.marg_decryption_key}",
+        "MARG_ALLOW_WRITES": "${user_config.allow_writes}"
+      }
+    }
+  },
+  "user_config": {
+    "marg_mode": {
+      "type": "string",
+      "title": "Connection Mode",
+      "description": "auto (default), local (DBF files), or cloud (Marg Cloud API)",
+      "default": "auto",
+      "required": false
+    },
+    "marg_data_dir": {
+      "type": "string",
+      "title": "Marg ERP Data Directory (Local DBF Mode)",
+      "description": "Full path to your Marg ERP 9+ company folder containing .DBF files",
+      "default": "",
+      "required": false
+    },
+    "marg_company_subdir": {
+      "type": "string",
+      "title": "Company Subfolder (optional)",
+      "description": "Specific company subfolder under MARG_DATA_DIR when multiple companies exist",
+      "default": "",
+      "required": false
+    },
+    "marg_company_code": {
+      "type": "string",
+      "title": "Marg Cloud Company Code (Cloud Mode)",
+      "description": "Your Marg eBusiness CompanyCode",
+      "default": "",
+      "required": false
+    },
+    "marg_id": {
+      "type": "string",
+      "title": "Marg Cloud ID (Cloud Mode)",
+      "description": "Your Marg eBusiness MargID",
+      "default": "",
+      "required": false,
+      "sensitive": true
+    },
+    "marg_decryption_key": {
+      "type": "string",
+      "title": "Marg Cloud Decryption Key (Cloud Mode)",
+      "description": "128-bit AES decryption key issued by Marg",
+      "default": "",
+      "required": false,
+      "sensitive": true
+    },
+    "allow_writes": {
+      "type": "boolean",
+      "title": "Allow Order Writes",
+      "description": "Enable create_order tool (disabled / read-only by default)",
+      "default": false,
+      "required": false
+    }
+  },
+  "tools_generated": true,
+  "prompts_generated": true
+}
