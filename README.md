@@ -2,6 +2,11 @@
 
 Open-source Model Context Protocol (MCP) server for **Marg ERP 9+**. Connect Claude, Cursor, ChatGPT, and other MCP clients to your Marg ERP pharma, FMCG, or distribution data using either **Local DBF files** (offline, zero paid add-ons) or **Marg Cloud APIs** (`MargMST2017`, `MargEDE`, `OutStandingData`, `InsertOrderDetail`).
 
+[![Watch the marg-mcp 30-second demo](https://marg-mcp.pages.dev/demo-preview.png)](https://marg-mcp.pages.dev/demo.html)
+
+[Watch the 30-second demo video with audio](https://marg-mcp.pages.dev/demo.html)
+
+
 ## Features
 
 - **Dual-mode architecture** behind one unified set of 12 MCP tools:

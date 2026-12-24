@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>marg-mcp demo video</title>
+<meta name="description" content="Watch AI agents check near-expiry batches, chemist receivables and reorders in Marg ERP through the marg-mcp server.">
+<meta name="theme-color" content="#F8FAFC">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="marg-mcp: 30-second demo">
+<meta property="og:description" content="Watch AI agents check near-expiry batches, chemist receivables and reorders in Marg ERP through the marg-mcp server.">
+<meta property="og:image" content="https://marg-mcp.pages.dev/demo-preview.png">
+<meta property="og:video" content="https://marg-mcp.pages.dev/demo.mp4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marg-mcp.pages.dev/demo-preview.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/geist-mono.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Geist";src:url("/fonts/geist.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/fonts/geist-mono.ttf") format("truetype");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:#F8FAFC;color:#0F172A;font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #059669;outline-offset:2px;border-radius:4px}
+.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 24px}
+.topbar{border-bottom:1px solid #E2E8F0;background:#F8FAFC}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.mark{width:26px;height:26px;border-radius:6px;border:1px solid #CBD5E1;background:#FFFFFF;display:grid;place-items:center;font-family:"Geist Mono",monospace;font-size:12px;color:#059669;font-weight:500}
+.back{font-size:14px;color:#475569}
+.back:hover{color:#0F172A}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:36px 0 40px;text-align:center}
+.eyebrow{font-family:"Geist Mono",monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#059669;margin-bottom:10px}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;line-height:1.15;font-weight:650}
+.lead{color:#475569;margin-top:10px;max-width:560px}
+.stage{margin-top:26px;padding:14px;border:1px solid #E2E8F0;border-radius:26px;background:#EEF2F6;box-shadow:0 24px 60px rgba(15,23,42,.14);max-width:calc(100vw - 32px)}
+video{display:block;height:min(82vh,760px);aspect-ratio:9/16;width:auto;max-width:100%;border-radius:16px;background:#000}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;font-size:14.5px;font-weight:500}
+.btn:hover{border-color:#059669}
+.btn.primary{background:#059669;border-color:#059669;color:#FFFFFF}
+footer{border-top:1px solid #E2E8F0;padding:22px 0;color:#475569;font-size:13.5px;text-align:center}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="wrap nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">&gt;_</span><span>marg-mcp</span></a>
+    <a class="back" href="/">&larr; Back to setup guide</a>
+  </nav>
+</header>
+<main class="wrap">
+  <p class="eyebrow">Demo video &middot; 33 seconds, with voiceover</p>
+  <h1>marg-mcp in 30 seconds</h1>
+  <p class="lead">Watch AI agents check near-expiry batches, chemist receivables and reorders in Marg ERP through the marg-mcp server.</p>
+  <div class="stage">
+    <video controls playsinline preload="metadata" poster="/demo-poster.png" src="/demo.mp4" style="max-height:82vh;width:auto;border-radius:16px;">
+      Your browser does not support embedded video. <a href="/demo.mp4">Download the demo MP4</a>.
+    </video>
+  </div>
+  <div class="actions">
+    <a class="btn primary" href="/">Setup guide</a>
+    <a class="btn" href="https://github.com/AnkushT27/marg-mcp" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.npmjs.com/package/marg-mcp" target="_blank" rel="noopener">npm</a>
+    <a class="btn" href="/demo.mp4" download="marg-mcp-demo.mp4">Download MP4</a>
+  </div>
+</main>
+<footer><div class="wrap"><span class="mono">marg-mcp</span> &middot; MIT License &middot; Built by Ankush Tiwari</div></footer>
+</body>
+</html>

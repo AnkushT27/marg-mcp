@@ -1,6 +1,6 @@
 {
   "name": "marg-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "mcpName": "io.github.AnkushT27/marg-mcp",
   "description": "Open-source MCP server for Marg ERP 9+: let Claude, Cursor, ChatGPT and other AI agents query pharma and FMCG stock, near-expiry batches, chemist outstandings, party ledgers, sales MIS and GST summaries, and safely submit orders via Local DBF files or Marg Cloud APIs.",
   "type": "module",
